@@ -1,23 +1,27 @@
 name: Aggiorna offerte viaggio (riserva)
+
 on:
   schedule:
-    - cron: '2,6,10,14,18,22,26,30,34,38,42,46,50,54,58 5-7 * * *'
-    - cron: '2,6,10,14,18,22,26,30,34,38,42,46,50,54,58 17-19 * * *'
+    # Ogni 2 ore, minuto 10 UTC: backup offset rispetto cron-job.org.
+    # La schedulazione sul server impedisce duplicati e impone distacco 2 ore.
+    - cron: "10 */2 * * *"
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
   group: aggiorna-offerte
   cancel-in-progress: false
+
 jobs:
-  prossimo:
+  aggiorna:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Chiama aggiorna prossimo
+      - name: Chiama schedulazione offerte
         env:
           OV_CRON_KEY: ${{ secrets.OV_CRON_KEY }}
         run: |
-          HOUR=$(date -u +%H)
-          if [ "$HOUR" -lt 12 ]; then GIRO=mattina; else GIRO=sera; fi
-          curl -fsS --max-time 240 "https://www.orizzontiviaggi.it/offerte-viaggio/aggiorna.php?key=${OV_CRON_KEY}&blocco=prossimo&giro=${GIRO}"
+          curl --fail --silent --show-error --max-time 25 \
+            "https://www.orizzontiviaggi.it/offerte-viaggio/aggiorna.php?key=${OV_CRON_KEY}&blocco=prossimo&giro=auto"
