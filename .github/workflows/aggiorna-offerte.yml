@@ -2,9 +2,9 @@ name: Aggiorna offerte viaggio (riserva)
 
 on:
   schedule:
-    # Ogni 30 minuti, minuto 10/40 UTC: backup offset +10 rispetto cron-job.org.
-    # Server decide: vicine A/B distacco 90m, intercontinentali 10g/2h.
-    - cron: "10,40 * * * *"
+    # Ogni 15 minuti, minuti 5/20/35/50 UTC: backup offset +5 rispetto cron-job.org.
+    # Server decide: vicine A/B, intercontinentali 10g, distacco globale 15m.
+    - cron: "5,20,35,50 * * * *"
   workflow_dispatch:
 
 permissions:
