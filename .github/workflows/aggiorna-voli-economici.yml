@@ -1,0 +1,12 @@
+name: Aggiorna voli economici
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Chiama aggiorna voli economici
+        run: curl -sS --max-time 540 "https://www.orizzontiviaggi.it/progetti/voli-economici/aggiorna.php?chiave=${{ secrets.OV_CRON_KEY }}"
